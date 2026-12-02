@@ -23,28 +23,27 @@ def part_2():
     inputs = [x.strip() for x in raw_inputs.split('\n')]
     count_if_0 = 0
     count = 50
-    for inp in inputs:
-        print(inp)
-        letter = inp[0]
-        value = int(inp[1:])
-        if letter == 'L':
-            count -= value
-        if letter == 'R':
-            count += value
+    print('\t', count)
+    for op in inputs:
+        letter = op[0]
+        value = int(op[1:])
+        print(op, '\t', count, end='\t')
+        if value > 100:
+            count_if_0 += value // 100
+            value = value % 100
+        
+        count = count % 100
 
-        # print(letter, value, sep="\t")
-        while count >= 100:
-            print(count, ' > 100, ', count - 100)
-            count -= 100
-            count_if_0 += 1
-        while count < 0:
-            print(count, ' <   0, ', count + 100)
-            count += 100
-            count_if_0 += 1
-        # if count == 0:
-        #     count_if_0 += 1
-
-    print('Part 2:', count_if_0)
+        for i in range(value):
+            if letter == 'R':
+                count += 1
+            else:
+                count -= 1
+            if count % 100 == 0:
+                count_if_0 += 1
+        count = count % 100
+        print(count_if_0)
+    print(count_if_0)
 
 if __name__ == '__main__':
     part_1()
